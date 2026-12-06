@@ -22,6 +22,30 @@ Each service is containerized using Docker and all services are orchestrated usi
 - Docker Compose
 - Docker Bridge Network
 
+## Project Structure
+
+Microservices-Task/
+├── Microservices/
+│   ├── user-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   ├── product-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   ├── order-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   └── gateway-service/
+│       ├── Dockerfile
+│       ├── app.js
+│       └── package.json
+├── docker-compose.yml
+├── README.md
+└── LICENSE
+
 ## Dockerization
 
 Each microservice has its own Dockerfile.
