@@ -1,21 +1,20 @@
-# Containerizing a Node.js Microservices Project with Docker Compose
-
+# Microservices Deployment Using Docker and Docker Compose
 ## 1. Project Overview
 
-This project focuses on containerizing a Node.js-based microservices application using Docker and Docker Compose.
+This project demonstrates the containerization of a Node.js-based microservices application using Docker and Docker Compose.
 
-The application consists of four independent services: User, Product, Order, and Gateway. Each service has its own Dockerfile, allowing it to be built and executed as an individual Docker container.
+The application consists of four independent services: User, Product, Order, and Gateway. Each service has its own Dockerfile, and Docker Compose is used to build and run all services together.
 
-Docker Compose is used to manage all four services together. A shared Docker bridge network enables communication between the services using their respective service names.
+A shared Docker bridge network enables communication between the services.
 
 ## 2. Application Architecture
 
 | Service | Port | Responsibility |
 |---|---:|---|
-| User Service | 3000 | Manages user-related operations |
-| Product Service | 3001 | Manages product-related operations |
-| Order Service | 3002 | Handles order-related operations |
-| Gateway Service | 3003 | Acts as the entry point for API requests |
+| User Service | 3000 | User management |
+| Product Service | 3001 | Product management |
+| Order Service | 3002 | Order management |
+| Gateway Service | 3003 | Routes requests to other services |
 
 ## 3. Technologies Used
 
@@ -24,7 +23,7 @@ Docker Compose is used to manage all four services together. A shared Docker bri
 - Axios
 - Docker
 - Docker Compose
-- Docker Bridge Networking
+- Docker Bridge Network
 - Git and GitHub
 
 ## 4. Project Structure
@@ -33,7 +32,6 @@ Docker Compose is used to manage all four services together. A shared Docker bri
 Microservices-Task/
 │
 ├── Microservices/
-│   │
 │   ├── user-service/
 │   │   ├── Dockerfile
 │   │   ├── app.js
@@ -56,86 +54,62 @@ Microservices-Task/
 │   │
 │   └── docker-compose.yml
 │
+├── Screenshots/
+│   ├── docker_ContainersList.png
+│   ├── docker-dektop-containers.png
+│   └── gateway-service-status.png
+│
 ├── README.md
-└── LICENSE
+├── LICENSE
+└── .gitignore
 ```
 
 ## 5. Prerequisites
 
-The following tools are required to run the application:
+Ensure the following tools are installed:
 
 - Docker Desktop
 - Docker Compose
 - Git
-- Node.js (optional for running services locally outside Docker)
 
-Ensure that Docker Desktop is running before executing Docker commands.
+Docker Desktop should be running before executing the application.
 
-## 6. Dockerfile Implementation
+## 6. Dockerfile Configuration
 
-Each microservice has its own Dockerfile.
+Each microservice has an individual Dockerfile using Node.js 20 Alpine as the base image.
 
-Node.js 20 Alpine is used as the base image to keep the application containers lightweight.
+The Dockerfiles perform the following operations:
 
-The Dockerfiles follow these steps:
-
-1. Select Node.js 20 Alpine as the base image.
+1. Select the Node.js base image.
 2. Set `/app` as the working directory.
-3. Copy the package configuration files.
-4. Install the required dependencies using `npm install`.
-5. Copy the application source code into the container.
-6. Expose the respective application port.
+3. Copy the package.json file.
+4. Install dependencies using `npm install`.
+5. Copy the application source code.
+6. Expose the respective service port.
 7. Start the application using `npm start`.
 
-This approach allows each microservice to be built and maintained independently.
-
-## 7. Docker Compose Configuration
-
-A `docker-compose.yml` file is used to build and run all four microservices.
-
-The configuration includes:
-
-- Four application services.
-- Individual Docker image builds using their respective Dockerfiles.
-- Port mappings for accessing services through localhost.
-- A shared Docker bridge network named `microservices-network`.
-- Service dependencies where configured.
-
-The shared network allows the Gateway Service to communicate with the User, Product, and Order services using Docker Compose service names rather than container IP addresses.
-
-## 8. Building and Running the Application
+## 7. Building and Running the Application
 
 ### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/sirigiribhargavi-web/Microservices-Task.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd Microservices-Task
 ```
 
-### Step 2: Navigate to the Microservices Folder
-
-The Docker Compose configuration is available inside the `Microservices` directory.
+### Step 2: Navigate to the Microservices Directory
 
 ```bash
 cd Microservices
 ```
 
-### Step 3: Build Docker Images and Start Services
-
-Execute:
+### Step 3: Build and Start All Services
 
 ```bash
 docker compose up --build
 ```
 
-This command builds the Docker images and starts all four microservices.
-
-To run the containers in the background:
+To run containers in the background:
 
 ```bash
 docker compose up --build -d
@@ -147,216 +121,111 @@ docker compose up --build -d
 docker ps
 ```
 
-This displays the running containers, their status, and port mappings.
-
-All four microservice containers should be running.
+All four microservice containers should appear with a running status.
 
 ### Step 5: View Application Logs
 
-To view logs from all services:
-
 ```bash
 docker compose logs
 ```
 
-To check individual service logs:
+To check an individual service:
 
 ```bash
 docker compose logs user-service
-docker compose logs product-service
-docker compose logs order-service
-docker compose logs gateway-service
 ```
 
-## 9. API Endpoints
+Replace `user-service` with the required service name to view its logs.
 
-The following endpoints are available for testing the application.
+## 8. API Testing
 
-### User Service
+The following endpoints were tested using Windows PowerShell and `curl.exe`.
 
-**Base URL:** http://localhost:3000
-
-Health Check:
+### User Service – Port 3000
 
 ```powershell
 curl.exe http://localhost:3000/health
-```
-
-List Users:
-
-```powershell
 curl.exe http://localhost:3000/users
 ```
 
-### Product Service
-
-**Base URL:** http://localhost:3001
-
-Health Check:
+### Product Service – Port 3001
 
 ```powershell
 curl.exe http://localhost:3001/health
-```
-
-List Products:
-
-```powershell
 curl.exe http://localhost:3001/products
 ```
 
-### Order Service
-
-**Base URL:** http://localhost:3002
-
-Health Check:
+### Order Service – Port 3002
 
 ```powershell
 curl.exe http://localhost:3002/health
-```
-
-List Orders:
-
-```powershell
 curl.exe http://localhost:3002/orders
 ```
 
-### Gateway Service
-
-**Base URL:** http://localhost:3003
-
-Health Check:
+### Gateway Service – Port 3003
 
 ```powershell
 curl.exe http://localhost:3003/health
-```
-
-The Gateway Service provides access to the downstream microservices through the following endpoints.
-
-Get Users:
-
-```powershell
 curl.exe http://localhost:3003/api/users
-```
-
-Get Products:
-
-```powershell
 curl.exe http://localhost:3003/api/products
-```
-
-Get Orders:
-
-```powershell
 curl.exe http://localhost:3003/api/orders
 ```
 
-## 10. Application Testing and Validation
+All four health-check endpoints and the Gateway API endpoints were tested successfully.
 
-After starting the containers, the application was tested using PowerShell and `curl.exe`.
+The Order Service returned an empty array (`[]`) because no orders were available in the current application data.
 
-The following checks were performed:
+## 9. Docker Networking
 
-1. Verified the health endpoint of each microservice.
-2. Retrieved user details from the User Service.
-3. Retrieved product details from the Product Service.
-4. Checked the Order Service response.
-5. Verified the Gateway health endpoint.
-6. Accessed User, Product, and Order APIs through the Gateway.
-
-The Gateway API responses confirmed that requests could reach the respective downstream services.
-
-The Order Service returned an empty array (`[]`) when no orders were available, which is a valid response for the current application data.
-
-## 11. Docker Networking
-
-All four microservices are connected through a custom Docker bridge network named `microservices-network`.
+All four services are connected through a shared Docker bridge network named `microservices-network`.
 
 The Gateway Service communicates with the User, Product, and Order services using their Docker Compose service names.
 
-This allows internal communication between containers without depending on dynamically assigned container IP addresses.
+This allows containers to communicate internally without depending on container IP addresses.
 
-The configured port mappings also allow the services to be accessed from the local machine through localhost.
+The configured port mappings make the services accessible through localhost.
 
-## 12. Troubleshooting
+## 10. Troubleshooting
 
-### Check Running Containers
+| Issue | Suggested Solution |
+|---|---|
+| Docker Engine not running | Start Docker Desktop |
+| Port already in use | Check whether another application is using the port |
+| Container exits unexpectedly | Check logs using `docker compose logs` |
+| Services cannot communicate | Verify the shared Docker network configuration |
+| Changes not reflected | Rebuild using `docker compose up --build` |
+| PowerShell curl warning | Use `curl.exe` instead of `curl` |
+
+Useful Docker commands:
 
 ```powershell
 docker ps
-```
-
-### Check All Containers
-
-```powershell
 docker ps -a
-```
-
-### View Application Logs
-
-```powershell
+docker images
 docker compose logs
-```
-
-### Check Logs for a Specific Service
-
-```powershell
-docker compose logs user-service
-docker compose logs product-service
-docker compose logs order-service
-docker compose logs gateway-service
-```
-
-### Rebuild and Restart Services
-
-```powershell
-docker compose up --build
-```
-
-### Stop and Remove Containers
-
-```powershell
 docker compose down
 ```
 
-### Check Available Docker Images
+## 11. Execution Screenshots
 
-```powershell
-docker images
-```
+The following screenshots demonstrate the application execution and testing.
 
-### Common Issues
+### Docker Containers – All Four Services Running
 
-- **Docker Engine is not running:** Start Docker Desktop before executing Docker Compose commands.
-- **Port already in use:** Check whether another application is using the required port.
-- **Container exits unexpectedly:** Review the application logs to identify startup errors.
-- **Service communication failure:** Verify that all services are connected to the shared Docker network.
-- **Changes are not reflected:** Rebuild the Docker images using `docker compose up --build`.
-- **PowerShell curl warning:** Use `curl.exe` instead of `curl` when executing API requests in Windows PowerShell.
-
-## 13. Execution Screenshots
-
-The following screenshots can be included as evidence of the implementation:
-
-### Docker Containers
-
-![Docker Containers](screenshots/docker-containers.png)
+![Docker Containers](Screenshots/docker_ContainersList.png)
 
 ### Docker Desktop – Running Containers
 
-![Docker Desktop Containers](screenshots/docker-desktop-containers.png)
+![Docker Desktop Containers](Screenshots/docker-dektop-containers.png)
 
-### Health Checks & Gateway API Testing– All Four Services
+### Health Checks and Gateway API Testing
 
-![Health Checks](screenshots/health-checks.png)
-   
-These screenshots demonstrate the successful build, execution, and validation of the application.
+![Health Checks](Screenshots/gateway-service-status.png)
 
-## 14. Conclusion
+## 12. Conclusion
 
-The four Node.js microservices were successfully containerized using individual Dockerfiles and orchestrated through Docker Compose.
+The four Node.js microservices were successfully containerized using individual Dockerfiles and orchestrated using Docker Compose.
 
-All four Docker images were built successfully, and the corresponding containers were started and verified.
+All four containers were started and verified successfully. The application endpoints and Gateway integrations were also tested.
 
-The application was tested through individual service endpoints as well as the Gateway APIs.
-
-This implementation provided practical experience with Docker image creation, container management, port mapping, Docker Compose orchestration, and communication between microservices using a shared Docker network.
+This project demonstrates practical implementation of Docker image creation, container management, port mapping, Docker Compose orchestration, and communication between microservices using a shared Docker network.
